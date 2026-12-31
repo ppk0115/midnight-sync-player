@@ -16,12 +16,13 @@ app.mkdir(parents=True,exist_ok=True)
 for name in assets:
     copy2(root/name,app/name)
 copy2(root/'README.md',target/'README.md')
+copy2(root/'LICENSE',target/'MidnightCue-LICENSE.txt')
 with ZipFile(dist/'MidnightCue-v0.9-Windows-x64.zip','w',ZIP_DEFLATED,compresslevel=3) as z:
     for path in target.rglob('*'):
         if path.is_file():
             z.write(path,path.relative_to(dist))
 with ZipFile(dist/'MidnightCue-v0.9-source.zip','w',ZIP_DEFLATED) as z:
-    for name in assets+'server.py start.cmd package-lock.json README.md QA.md 项目说明与开发交接.md test_browser.py test_desktop.cjs package_release.py qa/test-clips.cjs qa/test-layout.py qa/test-fullscreen.cjs qa/easy-web.cjs qa/report.json'.split():
+    for name in assets+'LICENSE server.py start.cmd package-lock.json README.md QA.md 项目说明与开发交接.md test_browser.py test_desktop.cjs package_release.py qa/test-clips.cjs qa/test-layout.py qa/test-fullscreen.cjs qa/easy-web.cjs qa/report.json'.split():
         z.write(root/name,name)
 for path in dist.glob('MidnightCue-v0.9-*.zip'):
     with ZipFile(path) as z:

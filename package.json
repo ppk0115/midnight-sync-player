@@ -1,6 +1,7 @@
 {
   "name": "midnight-cue",
   "version": "0.9.0",
+  "license": "MIT",
   "private": true,
   "main": "desktop.cjs",
   "scripts": {

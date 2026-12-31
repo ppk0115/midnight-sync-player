@@ -68,3 +68,9 @@
 
 资料：https://developers.google.com/youtube/iframe_api_reference
 MDN：https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play
+
+## 开源许可
+
+本项目的原创代码和文档采用 [MIT 许可证](LICENSE)，允许使用、修改、分发和商用。分发软件副本或其实质部分时，请保留版权声明和许可声明。
+
+Electron、[hls.js](hls-LICENSE.txt) 等第三方组件遵循各自的许可证。片单链接指向的视频和音乐不在本项目的授权范围内。
