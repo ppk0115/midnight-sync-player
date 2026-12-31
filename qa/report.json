@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "case": "file:// local video + independent BGM rehearsal",
+      "result": "卡点实测（播放器报告值）：影片 -23 ms（正值提前）；BGM -44 ms。此值不等于屏幕/扬声器物理输出延迟。"
+    },
+    {
+      "case": "HTTP direct video normal plan",
+      "result": "卡点实测（播放器报告值）：影片 -37 ms（正值提前）。此值不等于屏幕/扬声器物理输出延迟。"
+    },
+    {
+      "case": "Bilibili URL mapping, unsafe scheme rejection, simulated cross-origin iframe, manual reminder and source switching"
+    },
+    {
+      "case": "out-of-range rejected"
+    },
+    {
+      "case": "normal wait then cancellation"
+    },
+    {
+      "case": "390px mobile layout",
+      "width": 390
+    },
+    {
+      "case": "9 Bilibili clip cues, short lead-in, preserved target, simulated embeds"
+    },
+    {
+      "case": "HLS VOD metadata, playback and unload"
+    }
+  ],
+  "page_errors": []
+}

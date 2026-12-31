@@ -1,0 +1,16 @@
+node_modules/
+dist/
+qa/test-tone.wav
+
+*.zip
+*.exe
+.env
+.env.*
+*.log
+__pycache__/
+qa/*.png
+!qa/welcome.png
+qa/clip-*.json
+qa/tmp*/
+Thumbs.db
+.DS_Store

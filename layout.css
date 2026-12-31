@@ -1,0 +1,152 @@
+
+.switch{display:flex;padding:3px;border-radius:10px;background:#10121b;border:1px solid var(--edge)}
+.switch button{border:0;background:none;min-height:32px;padding:5px 12px;font-size:14px;color:var(--muted);border-radius:7px}
+.switch [aria-pressed=true]{color:var(--gold);background:#453a32}
+body:not(.easy) .easy-only,.intro,footer{display:none}
+.top,main{max-width:1640px;padding:0 2.4vw}
+.top{height:68px}
+.workspace{margin:16px 0;gap:16px;grid-template-columns:minmax(0,1fr) clamp(350px,31vw,440px)}
+.left,.right{gap:12px}
+.left{position:sticky;top:12px}
+.card{padding:16px}
+.theater{display:flex;flex-direction:column;min-height:0}
+.theater .section-head{margin-bottom:10px}
+.theater .stage:not(:fullscreen),.inside #stage:not(:fullscreen){aspect-ratio:auto;min-height:0;flex:1}
+.theater .controls{margin-top:9px}
+.theater .controls:empty{display:none}
+.status-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:14px;align-items:center}
+.status-card .section-head{margin:0;grid-column:1/-1;display:none}
+.clock-label{grid-area:1/1;font-size:13px}
+.countdown{grid-area:2/1;margin:0;font-size:clamp(28px,3.5vw,54px);letter-spacing:-1px}
+.schedule-grid{grid-area:1/2/3/3;margin:0;grid-template-columns:repeat(2,1fr)}
+.schedule-grid>div{border:0;padding:0 0 0 10px;border-left:1px solid var(--edge)}
+.schedule-grid>div:last-child{display:none}
+.schedule-grid strong{font-size:14px}
+.notice,.results{grid-column:1/-1;margin:8px 0 0;line-height:1.45;padding:8px 10px;overflow-wrap:anywhere}
+.status-card:has(#result:not([hidden])) #message:not(.warn){display:none}
+#easyScene,#nextStep{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+#nextStep{margin:0}
+#easyScene{color:var(--gold)}
+.easy :is(#sources,#soundOptions,#checklist,#checkMedia,#actionHint,#webHint,#steps,#fine,.track,#timing details,#standalone,#insideTools,.actions>.inline:last-child),
+.easy.preset :is(label[for=mark],#timing>.inline:has(#mark),#clipRow label),
+.easy.unloaded :is(label[for=mark],#timing>.inline:has(#mark),.controls),
+.easy #timing label[for=target],.easy:not(.web) #clipRow,
+.easy.running :is(#arm,#rehearse,#webAccess),.easy:not(.running) #cancel{display:none!important}
+.easy .right .section-head{margin:0 0 12px}
+.easy #timing input{padding:10px}
+.easy #timing .quick{margin:8px 0 0}
+.easy #timing .quick button{flex:1}
+.easy #timing .inline:has(#mark),.easy #clipRow:not([hidden]){margin-bottom:10px}
+.easy #timing label{margin-top:0}
+.easy #original{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;flex:1}
+.easy #sourceTools{margin:8px 0 0;flex-wrap:nowrap}
+.easy #webAccess{margin:8px 0 0}
+.easy #connectVideo{width:100%;background:#243934;color:var(--green);border-color:#456458}
+.easy #easyChoice{font-size:15px;padding:11px 8px}
+.easy .actions{gap:10px}
+.easy .actions .inline:has(#rehearse[hidden]),.easy.web:not(.running) .actions .inline:has(#rehearse){display:none}
+.easy #empty{background:radial-gradient(ellipse at 50% 42%,#403039 0%,transparent 60%),linear-gradient(155deg,#171925,#0b0d14)}
+.easy #demo{background:var(--gold);color:#251c10;font-weight:600}
+.easy .reel{border:1px solid #efcf9b88;box-shadow:0 0 0 10px #efcf9b07,0 0 0 20px #efcf9b04;margin-bottom:30px}
+@media(min-width:851px){
+ .left{height:calc(100dvh - 100px);min-height:410px;grid-template-rows:minmax(0,1fr) auto}
+ .right{max-height:calc(100dvh - 100px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;align-content:start;padding-right:3px}
+ body:not(.easy) .theater #webHint,body:not(.easy) .track{display:none}
+ body:not(.easy) .status-card .schedule-grid{grid-template-columns:repeat(3,1fr)}
+ body:not(.easy):not(.web) .schedule-grid>div:last-child{display:block}
+}
+@media(max-height:780px) and (min-width:851px){
+ .top{height:54px}
+ .workspace{margin:10px 0;gap:12px}
+ .left{height:calc(100dvh - 74px)}
+ .right{max-height:calc(100dvh - 74px)}
+ .card{padding:12px}
+ .left,.right,.easy .actions{gap:8px}
+ .easy .right .section-head{margin-bottom:7px}
+ .easy #nextStep,.easy #easyScene,.easy #webAccess{font-size:13px;line-height:1.38}
+ .easy #timing input,.easy #easyChoice{padding:7px}
+ .notice,.results{font-size:13px}
+}
+@media(max-width:850px){
+ .top{height:58px}
+ .brand small,#clock{display:none}
+ .brand,.top-right{gap:5px}
+ .top-right button{padding:5px 7px;font-size:12px}
+ .workspace{grid-template-columns:1fr;margin:6px 0;gap:10px}
+ .left{position:static;gap:8px;grid-template-rows:auto auto}
+ .theater .stage:not(:fullscreen),.inside #stage:not(:fullscreen){min-height:clamp(185px,33dvh,390px)}
+ .card{padding:12px}
+ .schedule-grid strong{font-size:12px}
+ .status-card{column-gap:6px}
+ .countdown{font-size:clamp(22px,6vw,36px)}
+ .easy .reel{display:none}
+ .easy.running .left{position:sticky;top:0;z-index:2;background:var(--bg)}
+}
+@media(max-width:490px){
+ .brand .logo{display:none}
+ .top .brand strong{font-size:14px}
+ .switch button{padding:4px}
+ .status-card{grid-template-columns:1fr 1fr}
+ .schedule-grid{grid-template-columns:1fr!important}
+ .schedule-grid>div:nth-child(n+2){display:none!important}
+}
+
+.theater .section-head .kicker{margin-right:auto;white-space:nowrap}
+.theater #mediaStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#state{white-space:nowrap}
+.easy.unloaded .schedule-grid>div:first-child{visibility:hidden}
+.easy.running #timing .inline.quick,.easy.running #timing input#target{display:none}
+.easy.running #timing:not(:has(#clipRow:not([hidden]))),.easy.running:not(.web) #timing{display:none}
+.easy #timing #clipRow small{display:block}
+@media(min-width:851px) and (max-height:690px){
+ .easy .right .card{padding:10px 12px}
+ .easy #easyScene,.easy #webAccess{margin-top:5px}
+ .easy .actions button{min-height:36px;padding:7px}
+ .easy #connectVideo{min-height:30px}
+}
+
+.easy.web.inside:not(.running) #clipRow{display:none}
+.easy.web.inside:not(.running) #arm{background:transparent;color:var(--gold);border-color:#836d50;font-size:14px}
+.easy.web.inside #connectVideo:not(:disabled){color:#241b12;background:var(--gold);border-color:var(--gold);font-weight:bold}
+.easy.running .actions #cancel{min-height:44px}
+@media(min-width:851px){.workspace{margin-bottom:0}}
+
+@media(max-width:850px){
+ .easy .theater .stage:not(:fullscreen),.easy.inside #stage:not(:fullscreen){min-height:clamp(165px,23dvh,270px)}
+ .easy .card{padding:9px 11px}
+ .easy .right,.easy .actions,.easy .workspace{gap:6px}
+ .easy .right .section-head,.easy .theater .section-head{margin-bottom:5px}
+ .easy #easyChoice,.easy #timing input{padding:7px}
+ .easy #easyScene,.easy #nextStep,.easy #message{font-size:13px;line-height:1.38;margin-top:4px}
+ .easy.unloaded #message,.easy.unloaded #nextStep,.easy.running #chooseEasy{display:none}
+ .easy .actions button{padding:7px;min-height:36px}
+ .easy #timing .quick{margin-top:5px}
+ .easy .controls{margin-top:5px}
+ .easy.unloaded .schedule-grid>div:first-child{display:none}
+ .easy.unloaded .schedule-grid>div:nth-child(2){display:block!important}
+}
+
+#exitScreen{display:none;position:absolute;z-index:10;right:10px;top:8px;min-height:36px;border:1px solid #efd2a088;background:#191b24;color:var(--gold)}
+#exitScreen:hover{background:#483929}
+#stage:fullscreen #exitScreen,.guestFull #exitScreen{display:block}
+.guestFull #stage:not(:fullscreen){position:fixed;inset:0;width:100vw;height:100dvh;z-index:100;border-radius:0}
+.guestFull .left{z-index:20}
+.guestFull #cueOverlay,#stage:fullscreen #cueOverlay{left:8px;right:auto;max-width:calc(100% - 150px);font-size:14px}
+
+#tryGatsby{width:auto;padding:12px 28px}
+.easy #tryGatsby:not([hidden])+#demo{background:transparent;color:var(--muted);border:0;font-size:13px;font-weight:400}
+body[data-step=source] :is(#chooseEasy,#sources),body[data-step=time] #timing,body[data-step=start] .actions{border-color:#b19363}
+#nextStep{font-size:14px;line-height:1.5;color:var(--ink)}
+body.late #nextStep{color:var(--warn)}
+body.late #arm,body.preparing #arm,body.preparing #rehearse,.easy:not(.web) #webAccess,.easy.preparing #webAccess,.easy.preset .controls:not(:has(#fullscreen)),body:not(.easy) #checklist{display:none!important}
+.easy:not(.web).preset #webHint,.easy.inside.preset:not(.web) #webAccess{display:none!important}
+.easy.preset:not(.web) #easyScene{color:var(--green)}
+body:not(.easy) #actionHint{display:none}
+.easy #easyScene{overflow-wrap:anywhere}
+@media(max-height:660px){.easy #tryGatsby{padding:6px 16px;min-height:34px}.easy .reel{display:none}}
+
+body:not(.easy) #nextStep{border-left:3px solid var(--gold);padding-left:10px}
+.easy.preparing #easyScene{color:var(--muted)}
+.easy #tryGatsby:not([hidden])+#demo:hover{color:var(--gold)}
+.easy #timing .section-head strong{font-size:16px}
+.easy.running #nextStep{color:var(--green)}

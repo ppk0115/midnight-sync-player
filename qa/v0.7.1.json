@@ -1,0 +1,290 @@
+[
+  {
+    "i": "0",
+    "url": "https://www.bilibili.com/video/BV1Hg3JzqEE1/",
+    "mark": 45,
+    "t": 1798562092000,
+    "start": {
+      "pos": 35,
+      "paused": true,
+      "duration": 59,
+      "now": 1798562077038
+    },
+    "hit": {
+      "pos": 44.976035,
+      "paused": false,
+      "duration": 59,
+      "now": 1798562092055
+    },
+    "error": -110.58599999999717,
+    "end": {
+      "pos": 49.96877,
+      "paused": true,
+      "duration": 59,
+      "now": 1798562097570
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "1",
+    "url": "https://www.bilibili.com/video/BV1Bc411k75K/",
+    "mark": 3,
+    "t": 1798562093000,
+    "start": {
+      "pos": 0,
+      "paused": true,
+      "duration": 82,
+      "now": 1798562083825
+    },
+    "hit": {
+      "pos": 2.912235,
+      "paused": false,
+      "duration": 82,
+      "now": 1798562093037
+    },
+    "error": -215.5370000000002,
+    "end": {
+      "pos": 7.918117,
+      "paused": true,
+      "duration": 82,
+      "now": 1798562098552
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "2",
+    "url": "https://www.bilibili.com/video/BV1Uu4m1N7HE/",
+    "mark": 60,
+    "t": 1798562118000,
+    "start": {
+      "pos": 50,
+      "paused": true,
+      "duration": 122,
+      "now": 1798562103407
+    },
+    "hit": {
+      "pos": 60.010951,
+      "paused": false,
+      "duration": 122,
+      "now": 1798562118085
+    },
+    "error": -104.34300000000013,
+    "end": {
+      "pos": 64.966887,
+      "paused": true,
+      "duration": 122,
+      "now": 1798562123557
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "3",
+    "url": "https://www.bilibili.com/video/BV1tV411i7ms/",
+    "mark": 59,
+    "t": 1798562041000,
+    "start": {
+      "pos": 49,
+      "paused": true,
+      "duration": 131,
+      "now": 1798562026122
+    },
+    "hit": {
+      "pos": 58.957248,
+      "paused": false,
+      "duration": 131,
+      "now": 1798562041032
+    },
+    "error": -167.7539999999995,
+    "end": {
+      "pos": 63.974115,
+      "paused": true,
+      "duration": 130.699999,
+      "now": 1798562046567
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "4",
+    "url": "https://www.bilibili.com/video/BV1jz421Q7nY/",
+    "mark": 146.7,
+    "t": 1798562145000,
+    "start": {
+      "pos": 136.7,
+      "paused": true,
+      "duration": 401,
+      "now": 1798562129522
+    },
+    "hit": {
+      "pos": 146.637474,
+      "paused": false,
+      "duration": 401,
+      "now": 1798562145026
+    },
+    "error": -165.4149999999911,
+    "end": {
+      "pos": 151.652476,
+      "paused": true,
+      "duration": 401,
+      "now": 1798562150553
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "5",
+    "url": "https://www.bilibili.com/video/BV18a4y1z71P/",
+    "mark": 30,
+    "t": 1798562170000,
+    "start": {
+      "pos": 20,
+      "paused": true,
+      "duration": 42,
+      "now": 1798562154552
+    },
+    "hit": {
+      "pos": 30.016446,
+      "paused": false,
+      "duration": 42,
+      "now": 1798562170085
+    },
+    "error": -98.10099999999983,
+    "end": {
+      "pos": 34.9717,
+      "paused": true,
+      "duration": 42,
+      "now": 1798562175563
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "6",
+    "url": "https://www.bilibili.com/video/BV1Nd4y1H7Ce/",
+    "mark": 169.3,
+    "t": 1798562067000,
+    "start": {
+      "pos": 159.3,
+      "paused": true,
+      "duration": 199,
+      "now": 1798562052017
+    },
+    "hit": {
+      "pos": 169.20814,
+      "paused": false,
+      "duration": 199,
+      "now": 1798562067043
+    },
+    "error": -227.4729999999979,
+    "end": {
+      "pos": 174.214085,
+      "paused": true,
+      "duration": 199,
+      "now": 1798562072566
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "7",
+    "url": "https://www.bilibili.com/video/BV18d4y187gZ/",
+    "mark": 22,
+    "t": 1798562196000,
+    "start": {
+      "pos": 12,
+      "paused": true,
+      "duration": 29.982166,
+      "now": 1798562180594
+    },
+    "hit": {
+      "pos": 22.017931,
+      "paused": false,
+      "duration": 29.982166,
+      "now": 1798562196087
+    },
+    "error": -100.35299999999998,
+    "end": {
+      "pos": 26.971581,
+      "paused": true,
+      "duration": 29.898999,
+      "now": 1798562201563
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  },
+  {
+    "i": "8",
+    "url": "https://www.bilibili.com/video/BV1na41147Ph/",
+    "mark": 35,
+    "t": 1798562223000,
+    "start": {
+      "pos": 25,
+      "paused": true,
+      "duration": 106,
+      "now": 1798562211188
+    },
+    "hit": {
+      "pos": 35.000868,
+      "paused": false,
+      "duration": 106,
+      "now": 1798562223084
+    },
+    "error": -113.10999999999666,
+    "end": {
+      "pos": 39.956356,
+      "paused": true,
+      "duration": 106,
+      "now": 1798562228556
+    },
+    "ok": true,
+    "ui": {
+      "msg": "片段放映结束，已暂停。",
+      "note": "已连接 · 网页视频",
+      "state": "放映结束",
+      "status": "网页 · 可控制"
+    }
+  }
+]

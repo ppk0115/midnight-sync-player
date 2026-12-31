@@ -1,0 +1,107 @@
+const { _electron }=require('playwright-core');
+const assert=require('node:assert/strict');
+const server=require('node:http').createServer((req,res)=>{
+  if(req.url==='/demo.mp4'){
+    const data=require('fs').readFileSync('demo.mp4');
+    const start=Number(req.headers.range?.match(/bytes=(\d+)/)?.[1]||0);
+    res.writeHead(206,{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Length':data.length-start,'Content-Range':'bytes '+start+'-'+(data.length-1)+'/'+data.length});
+    return res.end(data.subarray(start));
+  }
+  if(req.url==='/movie')return res.end('<html><video controls src="/demo.mp4" width="600"></video></html>');
+  res.writeHead(200,{'X-Frame-Options':'DENY','Content-Type':'text/html'});
+  res.end('<h1>Standalone</h1>');
+});
+server.listen(0,'127.0.0.1',async()=>{
+  let app;
+  try{
+    const profile=require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'cue-test-'));
+    app=await _electron.launch({executablePath:process.env.CUE_EXE,args:['--user-data-dir='+profile,...(process.env.CUE_EXE?[]:['.'])],timeout:12000});
+    const page=await app.firstWindow();
+    page.setDefaultTimeout(6500);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.click('#proMode');
+    await page.click('#pickCue');
+    await page.selectOption('#cueTitle','4');
+
+    await page.click('#localCue');
+    assert.equal(await page.inputValue('#mark'),'02:26.700');
+    await page.click('#demo');
+    await page.click('#steps button:nth-child(5)');
+    await page.waitForFunction(()=>document.querySelector('#video').currentTime===1);
+    await page.keyboard.press('Shift+ArrowRight');
+    await page.keyboard.press('m');
+    assert.equal(await page.inputValue('#mark'),'00:01.100');
+    await page.click('#checkMedia');
+    await page.waitForFunction(()=>document.querySelector('#state').textContent==='已检查');
+    await page.click('[data-tab=network]');
+    const url='http://127.0.0.1:'+server.address().port+'/';
+    await page.fill('#url',url);
+    await page.reload();
+    assert.equal(await page.inputValue('#url'),'');
+    assert.equal(await page.inputValue('#mark'),'00:01.100');
+    await page.click('[data-tab=network]');
+    await page.fill('#url',url);
+    await page.click('#loadUrl');
+    await page.waitForFunction(()=>document.querySelector('#mediaStatus').textContent.includes('127.0.0.1'));
+    const viewState=()=>app.evaluate(({BrowserWindow})=>{
+      const clip=BrowserWindow.getAllWindows()[0].contentView.children[0];
+      if(!clip)return null;
+      return {visible:clip.getVisible(),bounds:clip.getBounds(),title:clip.children[0].webContents.getURL()};
+    });
+    assert.equal((await viewState()).title,url);
+    await page.click('#proMode');
+    await page.click('#pickCue');
+    await page.waitForTimeout(180);
+    assert(!(await viewState()).visible);
+    await page.click('#dismissCatalog');
+    await page.waitForTimeout(180);
+    assert((await viewState()).visible);
+    await page.click('#unload');
+    assert.equal(await viewState(),null);
+    await page.fill('#url',url+'movie');
+    await page.click('#loadUrl');
+    await page.fill('#mark','30');
+    await page.waitForFunction(()=>document.querySelector('#accessNote').textContent.includes('短于卡点'));
+    assert(await page.isDisabled('#connectVideo'));
+    await page.fill('#mark','5');
+    await page.click('#connectVideo');
+    await page.waitForFunction(()=>document.querySelector('#mediaStatus').textContent.includes('可控制'));
+    await page.click('#steps button:nth-child(6)');
+    await page.waitForFunction(()=>document.querySelector('#position').textContent.startsWith('00:05'));
+    await page.click('#capture');
+    await page.click('#rehearse');
+    await page.waitForSelector('#result',{timeout:17000});
+    console.log(await page.innerText('#result'));
+    await page.waitForFunction(()=>!document.querySelector('#arm').disabled);
+    await page.click('#minute');
+    await page.click('#arm');
+    await page.waitForFunction(()=>document.querySelector('#state').textContent==='已预约');
+    await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows()[0].contentView.children[0].children[0].webContents.reload());
+    await page.waitForFunction(()=>!document.querySelector('#arm').disabled&&document.body.classList.contains('web'));
+    await page.click('#unload');
+    await page.fill('#url',url);
+    await page.check('#remember');
+    await page.selectOption('#mode','external');
+    await page.reload();
+    assert.equal(await page.inputValue('#url'),url);
+    assert.equal(await page.inputValue('#mode'),'external');
+    const pending=app.waitForEvent('window',{timeout:6000});
+    await page.click('#loadUrl');
+    const viewer=await pending;
+    assert.equal(await viewer.locator('h1').innerText({timeout:5000}),'Standalone');
+    assert.equal(await viewer.evaluate(()=>typeof window.desktopCue),'undefined');
+    await page.click('#minute');
+    await page.click('#arm');
+    await page.waitForSelector('#cueOverlay');
+    await page.click('#cancel');
+    await page.click('#unload');
+    assert(viewer.isClosed());
+    await page.click('#forget');
+    await page.reload();
+    assert.equal(await page.inputValue('#url'),'');
+    assert.deepEqual(errors,[]);
+    console.log('PASS: precision, shortcuts, preflight, preferences, isolated window, cancel, unload');
+  }catch(e){console.error(e);process.exitCode=1}
+  finally{if(app)await app.close();server.close()}
+});
